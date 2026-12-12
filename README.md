@@ -39,12 +39,12 @@ claude-code ✓   opencode ✓   codex ✗ (~/.codex not found)   kimi-code ✗
 
 ```bash
 # from source (Go 1.22+)
-go install github.com/codebyNJ/minimo/cmd/ctx@latest
+go install github.com/codebyNJ/minimo/cmd/minimo@latest
 
 # or build locally
 git clone https://github.com/codebyNJ/minimo
 cd minimo
-go build -o minimo ./cmd/ctx
+go build -o minimo ./cmd/minimo
 ```
 
 ---
@@ -203,7 +203,7 @@ docker compose run --rm minimo
 ```bash
 git clone https://github.com/codebyNJ/minimo
 cd minimo
-go build -o minimo ./cmd/ctx          # local binary
+go build -o minimo ./cmd/minimo          # local binary
 go test ./...                          # run tests
 ```
 
