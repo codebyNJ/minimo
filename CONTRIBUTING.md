@@ -34,7 +34,7 @@ No CGO. No external runtime dependencies. `go build` is the only build tool you 
 ```bash
 git clone https://github.com/codebyNJ/minimo
 cd minimo
-go build -o minimo ./cmd/ctx   # builds the binary
+go build -o minimo ./cmd/minimo   # builds the binary
 go test ./...                  # runs the full test suite
 ```
 
@@ -45,7 +45,7 @@ The binary reads agent session files from disk and needs no API keys or credenti
 ## Project layout
 
 ```
-cmd/ctx/            entry point — flag parsing, subcommand dispatch, CLI output
+cmd/minimo/            entry point — flag parsing, subcommand dispatch, CLI output
 internal/
   config/           YAML config loader, default path (~/.minimo/config.yaml)
   engine/           refresh loop, cost estimation, StateStore
@@ -88,10 +88,10 @@ type PlanReporter interface { Plan() PlanInfo }
 
 ```bash
 # development build
-go build -o minimo ./cmd/ctx
+go build -o minimo ./cmd/minimo
 
 # static release build (matches Dockerfile)
-CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=v0.x.y" -o minimo ./cmd/ctx
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=v0.x.y" -o minimo ./cmd/minimo
 
 # run the TUI
 ./minimo
@@ -184,7 +184,7 @@ func (p *MyProvider) ReadContext(id string) (*provider.SessionContext, error) { 
 
 **Step 3 — Wire the import**
 
-Add a blank import in `cmd/ctx/main.go`:
+Add a blank import in `cmd/minimo/main.go`:
 
 ```go
 _ "github.com/codebyNJ/minimo/internal/provider/myprovider"
