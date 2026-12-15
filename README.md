@@ -208,3 +208,8 @@ go test ./...                          # run tests
 ```
 
 Requirements: **Go 1.22+**, no CGO, no external dependencies at runtime.
+
+## Write-up
+
+- [I Built htop for AI Coding Agents. One Claude Code Session Burned 742M Tokens](https://medium.com/@nijeesh10th/i-built-htop-for-ai-coding-agents-one-claude-code-session-burned-742m-tokens-558222e59a29): why minimo exists and what it found.
+- [How to Monitor Claude Code Token Usage in 2026: 4 Ways](https://medium.com/@nijeesh10th/how-to-monitor-claude-code-token-usage-in-2026-4-ways-from-usage-to-a-live-dashboard-04622df3aae9): minimo compared with /usage, a status line and team telemetry.
